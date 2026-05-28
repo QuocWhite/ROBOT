@@ -104,23 +104,26 @@ int32_t place_j3[MAX_PLACES] = {827};
 uint8_t place_count = 1;
 uint8_t place_index = 0;
 
-uint16_t batch_size = 1;
+uint16_t batch_size = 1000;
 
 // Speed (microseconds between steps — lower = faster)
 // Configurable via SPEEDJ1/J2/J3 serial commands, saved to EEPROM
-uint16_t SPEED_US_J1 = 500;
-uint16_t SPEED_US_J2 = 500;
-uint16_t SPEED_US_J3 = 500;
-uint16_t HOME_SPEED_US = 350;
-uint16_t JOG_SPEED_US = 500;
+uint16_t SPEED_US_J1 = 900;
+uint16_t SPEED_US_J2 = 900;
+uint16_t SPEED_US_J3 = 900;
+uint16_t HOME_SPEED_US = 700;
+uint16_t JOG_SPEED_US = 700;
 
 // Disable ENA (cut motor current) after this many ms of inactivity
 const uint16_t MOTOR_IDLE_TIMEOUT_MS = 200;
 
 // Acceleration profile: ramp speed over this many steps (trapezoidal)
-const uint16_t ACCEL_STEPS = 30;
+const uint16_t ACCEL_STEPS = 60;
 // Settle delay between consecutive joint moves (ms)
-const uint16_t MOVE_SETTLE_MS = 40;
+const uint16_t MOVE_SETTLE_MS = 100;
+
+// Approach offset: arm goes above pick position by this many steps, then descends
+const int16_t APPROACH_OFFSET = 150;
 
 // Jog direction mapping (JOG_L switch = LEFT direction)
 const bool JOG_LEFT_DIR  = LOW;
@@ -220,7 +223,7 @@ static void advanceIKMove();
 
 // Timers (milliseconds)
 const uint32_t VACUUM_ON_DELAY_MS  = 500;
-const uint32_t VACUUM_OFF_DELAY_MS = 9000;
+const uint32_t VACUUM_OFF_DELAY_MS = 500;
 const uint32_t CONVEYOR2_RUN_MS    = 1000;
 const uint32_t DOUBLE_CLICK_MS     = 400;
 
@@ -230,7 +233,7 @@ enum SystemState {
   SYS_MOVE_TO_PICK, SYS_VACUUM_ON,
   SYS_LIFT_AFTER_PICK,
   SYS_MOVE_TO_PLACE,
-  SYS_VACUUM_OFF, SYS_CONVEYOR2_RUN,
+  SYS_VACUUM_OFF, SYS_LIFT_AFTER_PLACE, SYS_CONVEYOR2_RUN,
   SYS_RETURN_HOME_J1, SYS_BACKOFF_J1,
   SYS_RETURN_HOME_J23, SYS_BACKOFF_J23,
   SYS_CYCLE_DONE, SYS_EJECT_PALLET, SYS_WAIT_PALLET,
@@ -258,6 +261,8 @@ bool cb1_last = HIGH;
 bool cb1_fell = false;
 bool initial_homing = true; // true = initial homing (→SYS_IDLE), false = cycle return-home (→SYS_CYCLE_DONE)
 bool home_before_place = false; // true = after lift, home to confirm position before moving to place
+int8_t pick_approach_phase = -1; // -1=direct, 0=approach above, 1=descend to pick
+bool pallet_cleared = false; // true = CB2 went HIGH (old pallet ejected), waiting for LOW (new pallet)
 
 // Single-joint homing state (for systems with 1 shared limit switch)
 int8_t home_single_joint = -1;   // -1 = none, 0/1/2 = joint being homed
@@ -543,11 +548,21 @@ void enterState(SystemState new_state) {
       startMove(JOINT_2, DIR_HOME[1], -1, HOME_SPEED_US, true);
       startMove(JOINT_3, DIR_HOME[2], -1, HOME_SPEED_US, true);
       break;
-    case SYS_CONVEYOR1_RUN: conv1_run(); cb1_last = HIGH; cb1_fell = false; break;
+    case SYS_CONVEYOR1_RUN: conv1_run(); cb1_last = HIGH; cb1_fell = false; timer_start = millis(); break;
     case SYS_MOVE_TO_PICK: {
-      ik_move.active = true;
-      ik_move.targets[0] = pick_j1; ik_move.targets[1] = pick_j2; ik_move.targets[2] = pick_j3;
-      ik_move.joint_idx = -1;
+      int32_t a_j2 = (pick_j2 > 0) ? max(0L, pick_j2 - (int32_t)APPROACH_OFFSET) : min(0L, pick_j2 + (int32_t)APPROACH_OFFSET);
+      int32_t a_j3 = (pick_j3 > 0) ? max(0L, pick_j3 - (int32_t)APPROACH_OFFSET) : min(0L, pick_j3 + (int32_t)APPROACH_OFFSET);
+      if (abs(pick_j2 - a_j2) < 20 && abs(pick_j3 - a_j3) < 20) {
+        pick_approach_phase = -1;
+        ik_move.active = true;
+        ik_move.targets[0] = pick_j1; ik_move.targets[1] = pick_j2; ik_move.targets[2] = pick_j3;
+        ik_move.joint_idx = -1;
+      } else {
+        pick_approach_phase = 0;
+        ik_move.active = true;
+        ik_move.targets[0] = pick_j1; ik_move.targets[1] = a_j2; ik_move.targets[2] = a_j3;
+        ik_move.joint_idx = -1;
+      }
       advanceIKMove();
       break;
     }
@@ -576,6 +591,17 @@ void enterState(SystemState new_state) {
       initial_homing = false;
       timer_start = millis(); timer_duration = VACUUM_OFF_DELAY_MS;
       digitalWrite(BOM, LOW); vacuum_on = false; break;
+    case SYS_LIFT_AFTER_PLACE: {
+      int32_t lj2 = (joint_pos[1] > 0) ? max(0L, joint_pos[1] - (int32_t)LIFT_REDUCTION_STEPS) : min(0L, joint_pos[1] + (int32_t)LIFT_REDUCTION_STEPS);
+      int32_t lj3 = (joint_pos[2] > 0) ? max(0L, joint_pos[2] - (int32_t)LIFT_REDUCTION_STEPS) : min(0L, joint_pos[2] + (int32_t)LIFT_REDUCTION_STEPS);
+      ik_move.active = true;
+      ik_move.targets[0] = joint_pos[0];
+      ik_move.targets[1] = lj2;
+      ik_move.targets[2] = lj3;
+      ik_move.joint_idx = -1;
+      advanceIKMove();
+      break;
+    }
     case SYS_CONVEYOR2_RUN:
       conv2_run();
       timer_start = millis(); timer_duration = CONVEYOR2_RUN_MS; break;
@@ -599,8 +625,11 @@ void enterState(SystemState new_state) {
       }
       break;
     case SYS_EJECT_PALLET:
+      timer_start = millis(); timer_duration = 1000;
+      pallet_cleared = false;
       conv2_run(); break;
     case SYS_WAIT_PALLET:
+      timer_start = millis();
       conv1_run(); conv2_run(); break;
     case SYS_EMERGENCY:
       stopAllMoves();
@@ -637,7 +666,20 @@ void runAutoStateMachine() {
       cb1_last = cb1_now;
       break;
     }
-    case SYS_MOVE_TO_PICK: enterState(SYS_VACUUM_ON); break;
+    case SYS_MOVE_TO_PICK:
+      if (pick_approach_phase == 0) {
+        pick_approach_phase = 1;
+        ik_move.active = true;
+        ik_move.targets[0] = pick_j1;
+        ik_move.targets[1] = pick_j2;
+        ik_move.targets[2] = pick_j3;
+        ik_move.joint_idx = -1;
+        advanceIKMove();
+      } else {
+        pick_approach_phase = -1;
+        enterState(SYS_VACUUM_ON);
+      }
+      break;
     case SYS_VACUUM_ON:
       if (millis() - timer_start >= timer_duration) enterState(SYS_LIFT_AFTER_PICK);
       break;
@@ -646,15 +688,16 @@ void runAutoStateMachine() {
       enterState(SYS_RETURN_HOME_J1); break;
     case SYS_MOVE_TO_PLACE: enterState(SYS_VACUUM_OFF); break;
     case SYS_VACUUM_OFF:
-      if (millis() - timer_start >= timer_duration) enterState(SYS_RETURN_HOME_J1);
+      if (millis() - timer_start >= timer_duration) enterState(SYS_LIFT_AFTER_PLACE);
       break;
+    case SYS_LIFT_AFTER_PLACE: enterState(SYS_RETURN_HOME_J1); break;
     case SYS_CONVEYOR2_RUN:
       if (millis() - timer_start >= timer_duration) enterState(SYS_RETURN_HOME_J1);
       break;
     case SYS_RETURN_HOME_J1: enterState(SYS_BACKOFF_J1); break;
     case SYS_BACKOFF_J1:
       joint_homed[0] = true; joint_pos[0] = 0;
-      if (initial_homing) { initial_homing = false; all_homed = true; if (auto_mode) enterState(SYS_WAIT_PALLET); else enterState(SYS_MANUAL); }
+      if (initial_homing) { initial_homing = false; all_homed = true; enterState(SYS_IDLE); }
       else enterState(SYS_RETURN_HOME_J23); break;
     case SYS_RETURN_HOME_J23: enterState(SYS_BACKOFF_J23); break;
     case SYS_BACKOFF_J23:
@@ -676,13 +719,22 @@ void runAutoStateMachine() {
       }
       break;
     case SYS_EJECT_PALLET:
-      if (digitalRead(CAMBIEN2) == HIGH) enterState(SYS_WAIT_PALLET);
+      if (millis() - timer_start >= timer_duration && db_s2.read() == HIGH) {
+        pallet_cleared = true;
+        enterState(SYS_WAIT_PALLET);
+      } else if (millis() - timer_start >= 5000) {
+        pallet_cleared = true;
+        enterState(SYS_WAIT_PALLET);
+      }
       break;
     case SYS_WAIT_PALLET:
-      if (digitalRead(CAMBIEN2) == LOW) {
+      if (db_s2.read() == LOW) {
         conv2_stop();
-        if (order_remaining == 0) { conv1_stop(); system_running = false; enterState(SYS_IDLE); }
-        else { enterState(SYS_CONVEYOR1_RUN); }
+        pallet_cleared = false;
+        enterState(SYS_CONVEYOR1_RUN);
+      } else if (millis() - timer_start >= 10000) {
+        timer_start = millis();
+        conv1_run(); conv2_run();
       }
       break;
     default: break;
@@ -872,7 +924,7 @@ String serial_buffer;
 
 void processSerialCommand(const String &cmd) {
   if (cmd == "START") {
-    if (auto_mode && !system_running) { order_remaining = batch_size; place_index = 0; system_running = true; }
+    if (auto_mode && !anyMoverActive()) { order_remaining = batch_size; place_index = 0; system_running = true; enterState(SYS_WAIT_PALLET); }
   } else if (cmd == "STOP" && auto_mode) { conv1_stop(); conv2_stop(); system_running = false; enterState(SYS_IDLE);
   } else if (cmd == "EMG") { manualEmergencyStop();
   } else if (cmd == "RESET") { manualReset();
@@ -1033,7 +1085,7 @@ void reportStatus() {
   const char* state_names[] = {
     "IDLE","HOMING","CONV1","PICK",
     "VAC_ON","LIFT","PLACE",
-    "VAC_OFF","CONV2",
+    "VAC_OFF","LIFT_PL","CONV2",
     "H_J1","BO_J1","H_J23","BO_J23",
     "DONE","EJECT","WAIT_PAL","EMERGENCY","MANUAL"
   };
@@ -1051,7 +1103,7 @@ void reportStatus() {
     joint_pos[0], joint_homed[0],
     joint_pos[1], joint_homed[1],
     joint_pos[2], joint_homed[2],
-    digitalRead(CAMBIEN1)==LOW?1:0, digitalRead(CAMBIEN2)==LOW?1:0,
+    db_s1.read()==LOW?1:0, db_s2.read()==LOW?1:0,
     digitalRead(CONV1)==HIGH?1:0,
     digitalRead(CONV2)==HIGH?1:0,
     vacuum_on, emergency?1:0, anyMoverActive()?1:0, part_count,
@@ -1115,6 +1167,8 @@ static void loadConfig() {
     EEPROM.get(addr2, place_j2[i]);
     EEPROM.get(addr3, place_j3[i]);
   }
+  // Force single-place mode — multi-place not supported yet
+  place_count = 1;
   // Load speed configuration
   uint16_t spd;
   EEPROM.get(EE_ADDR_SPEED_J1, spd); if (spd >= 100) SPEED_US_J1 = spd;
@@ -1150,9 +1204,9 @@ void setup() {
 
   // Initialize debounce for all input switches
   db_am.init(AUTO_MAN);  db_emg.init(EMG);
-  db_start.init(PB_START); db_stop.init(PB_STOP);
+  db_start.init(PB_START); db_stop.init(PB_STOP, 200);
   db_rh.init(RESETHOME);
-  db_s1.init(CAMBIEN1); db_s2.init(CAMBIEN2);
+  db_s1.init(CAMBIEN1, 5); db_s2.init(CAMBIEN2, 20);
   db_j1l.init(J1_JOG_L); db_j1r.init(J1_JOG_R);
   db_j2l.init(J2_JOG_L); db_j2r.init(J2_JOG_R);
   db_j3l.init(J3_JOG_L); db_j3r.init(J3_JOG_R);
@@ -1288,7 +1342,7 @@ void loop() {
 
   // Auto mode: start/stop via PB_START / PB_STOP
   if (auto_mode && !emergency) {
-    if (start_rise && !system_running) { order_remaining = batch_size; place_index = 0; system_running = true; }
+    if (start_rise && !anyMoverActive()) { order_remaining = batch_size; place_index = 0; system_running = true; enterState(SYS_WAIT_PALLET); }
     if (stop_rise && system_running) { conv1_stop(); conv2_stop(); system_running = false; enterState(SYS_IDLE); }
     if (resethome_pressed && !anyMoverActive()) manualHomeAll();
   }

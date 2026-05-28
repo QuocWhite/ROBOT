@@ -79,6 +79,24 @@ Tất cả chân được sắp xếp từ D2 đến D31. Dễ đấu nối, d�
 
 ---
 
+## Noise Filter Wiring Table
+
+| Pin | Label | Type | Filter Component | Wiring |
+|-----|-------|------|-----------------|--------|
+| **D22** | CTHT1 | Input (limit switch) | 1µF electrolytic (+) → D22, (-) → GND | Cap in parallel with switch |
+| **D23** | CTHT2 | Input (limit switch) | 1µF electrolytic (+) → D23, (-) → GND | Cap in parallel with switch |
+| **D24** | CTHT3 | Input (limit switch) | 1µF electrolytic (+) → D24, (-) → GND | Cap in parallel with switch |
+| **D29** | CAMBIEN1 | Input (NPN sensor) | 0.5µF electrolytic (+) → D29, (-) → GND | Cap at Arduino pin to GND |
+| **D30** | CAMBIEN2 | Input (NPN sensor) | 0.5µF electrolytic (+) → D30, (-) → GND | Cap at Arduino pin to GND |
+| **D6** | J1_STEP | Output (TB6600) | 220Ω series resistor | Arduino D6 → 220Ω → TB6600 PUL+ |
+| **D7** | J1_DIR | Output (TB6600) | 220Ω series resistor | Arduino D7 → 220Ω → TB6600 DIR+ |
+| **D8** | J2_STEP | Output (TB6600) | 220Ω series resistor | Arduino D8 → 220Ω → TB6600 PUL+ |
+| **D9** | J2_DIR | Output (TB6600) | 220Ω series resistor | Arduino D9 → 220Ω → TB6600 DIR+ |
+| **D10** | J3_STEP | Output (TB6600) | 220Ω series resistor | Arduino D10 → 220Ω → TB6600 PUL+ |
+| **D11** | J3_DIR | Output (TB6600) | 220Ω series resistor | Arduino D11 → 220Ω → TB6600 DIR+ |
+
+> **Note:** Internal 20kΩ pullup on D22-D24, D29-D30 forms RC with the cap. No external resistor needed.
+
 ## Summary: Tất cả chân đã dùng
 
 | Khoảng | Số chân | Chức năng |

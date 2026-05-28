@@ -369,6 +369,13 @@ class HmiApp:
             ttk.Button(ff, text="STOP", width=5, command=lambda c=sb: self.send_cmd(c)).pack(side=tk.LEFT, padx=1)
             ttk.Button(ff, text="TIẾN ▶", width=5, command=lambda c=fb: self.send_cmd(c)).pack(side=tk.LEFT, padx=1)
         ttk.Label(arm, text="(Công tắc tay gạt trên tủ cũng hoạt động)", foreground="gray").pack()
+        ttk.Separator(arm, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=3)
+        ppf = ttk.Frame(arm)
+        ppf.pack(pady=2)
+        ttk.Button(ppf, text="→ Đến Pick", width=10, command=self._go_pick).pack(side=tk.LEFT, padx=3)
+        ttk.Button(ppf, text="→ Đến Place", width=10, command=self._go_place).pack(side=tk.LEFT, padx=3)
+        self.lbl_pp_status = ttk.Label(ppf, text="", foreground="blue")
+        self.lbl_pp_status.pack(side=tk.LEFT, padx=5)
 
         # ========== BLOCK: ĐIỀU KHIỂN TỰ ĐỘNG (col_r) ==========
         auto = ttk.LabelFrame(col_r, text="Điều Khiển Tự Động", padding=5)
@@ -604,6 +611,42 @@ class HmiApp:
     def _send_placen(self):
         self.send_cmd(f"PLACEN{self.place_n_var.get()}")
 
+    def _go_pick(self):
+        try:
+            j1 = int(self._cfg_pick["J1"].get())
+            j2 = int(self._cfg_pick["J2"].get())
+            j3 = int(self._cfg_pick["J3"].get())
+        except ValueError:
+            self.lbl_pp_status.config(text="Pick chưa có dữ liệu", foreground="red")
+            return
+        steps = [j1, j2, j3]
+        errs = kin.check_step_limits(steps)
+        if errs:
+            self.lbl_pp_status.config(text="Quá giới hạn: " + "; ".join(errs), foreground="red")
+            return
+        self.lbl_pp_status.config(text="→ Đến Pick...", foreground="blue")
+        self._jv_seq = [("J1", str(j1)), ("J2", str(j2)), ("J3", str(j3))]
+        self._jv_idx = 0
+        self._jv_send_next()
+
+    def _go_place(self):
+        try:
+            j1 = int(self._cfg_place["J1"].get())
+            j2 = int(self._cfg_place["J2"].get())
+            j3 = int(self._cfg_place["J3"].get())
+        except ValueError:
+            self.lbl_pp_status.config(text="Place chưa có dữ liệu", foreground="red")
+            return
+        steps = [j1, j2, j3]
+        errs = kin.check_step_limits(steps)
+        if errs:
+            self.lbl_pp_status.config(text="Quá giới hạn: " + "; ".join(errs), foreground="red")
+            return
+        self.lbl_pp_status.config(text="→ Đến Place...", foreground="blue")
+        self._jv_seq = [("J1", str(j1)), ("J2", str(j2)), ("J3", str(j3))]
+        self._jv_idx = 0
+        self._jv_send_next()
+
     def _go_jv(self):
         vals = [self._jv["J1"].get(), self._jv["J2"].get(), self._jv["J3"].get()]
         try:
@@ -622,6 +665,7 @@ class HmiApp:
     def _jv_send_next(self):
         if not self._jv_seq or self._jv_idx >= len(self._jv_seq):
             self.lbl_jv_status.config(text="Hoàn tất")
+            self.lbl_pp_status.config(text="")
             self._jv_seq = None
             return
         joint, val = self._jv_seq[self._jv_idx]
@@ -763,7 +807,7 @@ class HmiApp:
                 sn = {"IDLE":"IDLE","HOMING":"ĐANG HOME","CONV1":"BĂNG TẢI 1",
                       "PICK":"ĐẾN PICK","VAC_ON":"BƠM HÚT",
                       "LIFT":"NÂNG ARM","PLACE":"ĐẾN PLACE",
-                      "VAC_OFF":"NHẢ BƠM","CONV2":"BĂNG TẢI 2",
+                      "VAC_OFF":"NHẢ BƠM","LIFT_PL":"NÂNG SAU PLACE","CONV2":"BĂNG TẢI 2",
                       "H_J1":"HOME J1","BO_J1":"LÙI J1",
                       "H_J23":"HOME J23","BO_J23":"LÙI J23",
                       "DONE":"XONG CHU KỲ",
