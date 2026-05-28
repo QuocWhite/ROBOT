@@ -225,7 +225,7 @@ static void advanceIKMove();
 const uint32_t VACUUM_ON_DELAY_MS  = 500;
 const uint32_t VACUUM_OFF_DELAY_MS = 500;
 const uint32_t CONVEYOR2_RUN_MS    = 1000;
-const uint32_t DOUBLE_CLICK_MS     = 400;
+const uint32_t DOUBLE_CLICK_MS     = 600;
 
 // ===================== STATE MACHINE =====================
 enum SystemState {
@@ -1204,7 +1204,7 @@ void setup() {
 
   // Initialize debounce for all input switches
   db_am.init(AUTO_MAN);  db_emg.init(EMG);
-  db_start.init(PB_START); db_stop.init(PB_STOP, 200);
+  db_start.init(PB_START); db_stop.init(PB_STOP);
   db_rh.init(RESETHOME);
   db_s1.init(CAMBIEN1, 5); db_s2.init(CAMBIEN2, 20);
   db_j1l.init(J1_JOG_L); db_j1r.init(J1_JOG_R);
