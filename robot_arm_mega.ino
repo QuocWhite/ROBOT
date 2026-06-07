@@ -28,7 +28,6 @@
 #define EE_ADDR_PICK_J2   5
 #define EE_ADDR_PICK_J3   9
 #define EE_ADDR_PLACE_CNT 13
-#define EE_ADDR_BATCH     14
 #define EE_ADDR_PLACE_J1  16
 #define EE_ADDR_PLACE_J2  56
 #define EE_ADDR_PLACE_J3  96
@@ -37,6 +36,7 @@
 #define EE_ADDR_SPEED_J1  136
 #define EE_ADDR_SPEED_J2  138
 #define EE_ADDR_SPEED_J3  140
+#define EE_ADDR_AUTO_RESUME 232  // 1 byte: 0x01 = auto running, 0x00 = stopped
 
 static void saveConfig();
 static void loadConfig();
@@ -529,7 +529,16 @@ void moveToWithHome(int joint, int32_t target) {
 
 // ===================== AUTO STATE MACHINE =====================
 
+const char* state_names[] = {
+  "IDLE","HOMING","CONV1","PICK",
+  "VAC_ON","LIFT","PLACE",
+  "VAC_OFF","LIFT_PL","CONV2",
+  "H_J1","BO_J1","H_J23","BO_J23",
+  "DONE","EJECT","WAIT_PAL","EMERGENCY","MANUAL"
+};
+
 void enterState(SystemState new_state) {
+  Serial.print(">> "); Serial.println(state_names[new_state]);
   switch (state) {
     case SYS_CONVEYOR1_RUN: conv1_stop(); break;
     case SYS_CONVEYOR2_RUN: conv2_stop(); break;
@@ -547,7 +556,13 @@ void enterState(SystemState new_state) {
       startMove(JOINT_2, DIR_HOME[1], -1, HOME_SPEED_US, true);
       startMove(JOINT_3, DIR_HOME[2], -1, HOME_SPEED_US, true);
       break;
-    case SYS_CONVEYOR1_RUN: conv1_run(); cb1_last = HIGH; cb1_fell = false; timer_start = millis(); break;
+    case SYS_CONVEYOR1_RUN: {
+      conv1_run();
+      cb1_last = digitalRead(CAMBIEN1);
+      cb1_fell = (cb1_last == LOW);
+      timer_start = millis();
+      break;
+    }
     case SYS_MOVE_TO_PICK: {
       int32_t a_j2 = (pick_j2 > 0) ? max(0L, pick_j2 - (int32_t)APPROACH_OFFSET) : min(0L, pick_j2 + (int32_t)APPROACH_OFFSET);
       int32_t a_j3 = (pick_j3 > 0) ? max(0L, pick_j3 - (int32_t)APPROACH_OFFSET) : min(0L, pick_j3 + (int32_t)APPROACH_OFFSET);
@@ -628,7 +643,9 @@ void enterState(SystemState new_state) {
       conv2_run(); break;
     case SYS_WAIT_PALLET:
       timer_start = millis();
-      conv1_run(); conv2_run(); break;
+      conv1_run(); conv2_run();
+      EEPROM.write(EE_ADDR_AUTO_RESUME, 0x01);
+      break;
     case SYS_EMERGENCY:
       stopAllMoves();
       disableAllDrivers();
@@ -650,14 +667,19 @@ void runAutoStateMachine() {
   switch (state) {
     case SYS_IDLE:
       if (system_running) enterState(SYS_WAIT_PALLET);
+      else if (auto_mode && !emergency && EEPROM.read(EE_ADDR_AUTO_RESUME) == 0x01) {
+        system_running = true;
+        enterState(SYS_WAIT_PALLET);
+      }
       break;
     case SYS_CONVEYOR1_RUN: {
       bool cb1_now = digitalRead(CAMBIEN1);
       if (!cb1_fell) {
-        if (cb1_last == HIGH && cb1_now == LOW) cb1_fell = true;
+        if (cb1_last == HIGH && cb1_now == LOW) { cb1_fell = true; Serial.println("CB1 FELL"); }
       } else {
         if (cb1_last == LOW && cb1_now == HIGH) {
           conv1_stop();
+          Serial.println("CB1 RISE -> PICK");
           enterState(SYS_MOVE_TO_PICK);
         }
       }
@@ -711,8 +733,10 @@ void runAutoStateMachine() {
       break;
     case SYS_CYCLE_DONE:
       if (millis() - timer_start >= timer_duration) {
-        if (place_index == 0) { enterState(SYS_EJECT_PALLET); }
-        else { enterState(SYS_CONVEYOR1_RUN); }
+        Serial.print("CYCLE_DONE pc="); Serial.print(part_count);
+        Serial.print(" pi="); Serial.print(place_index);
+        if (place_index == 0) { Serial.println(" > EJECT"); enterState(SYS_EJECT_PALLET); }
+        else { Serial.println(" > CONVEY1"); enterState(SYS_CONVEYOR1_RUN); }
       }
       break;
     case SYS_EJECT_PALLET:
@@ -805,6 +829,7 @@ static void advanceIKMove() {
         movers[i].settle_until_ms = 0;
         moveTo((JointIndex)i, ik_move.targets[i]);
         any_moving = true;
+        delay(30);
       }
     }
     if (!any_moving) {
@@ -866,6 +891,7 @@ void manualEmergencyStop() {
   home_single_backoff = false;
   stopAllMoves();
   disableAllDrivers();
+  EEPROM.write(EE_ADDR_AUTO_RESUME, 0x00);
   enterState(SYS_EMERGENCY);
 }
 void manualReset() {
@@ -921,8 +947,8 @@ String serial_buffer;
 
 void processSerialCommand(const String &cmd) {
   if (cmd == "START") {
-    if (auto_mode && !anyMoverActive()) { place_index = 0; system_running = true; enterState(SYS_WAIT_PALLET); }
-  } else if (cmd == "STOP" && auto_mode) { conv1_stop(); conv2_stop(); system_running = false; enterState(SYS_IDLE);
+    if (auto_mode && !anyMoverActive()) { place_index = 0; system_running = true; EEPROM.write(EE_ADDR_AUTO_RESUME, 0x01); enterState(SYS_WAIT_PALLET); }
+  } else if (cmd == "STOP" && auto_mode) { conv1_stop(); conv2_stop(); system_running = false; EEPROM.write(EE_ADDR_AUTO_RESUME, 0x00); enterState(SYS_IDLE);
   } else if (cmd == "EMG") { manualEmergencyStop();
   } else if (cmd == "RESET") { manualReset();
   } else if (cmd == "MODE") {
@@ -1075,13 +1101,6 @@ void processSerialCommand(const String &cmd) {
 }
 
 void reportStatus() {
-  const char* state_names[] = {
-    "IDLE","HOMING","CONV1","PICK",
-    "VAC_ON","LIFT","PLACE",
-    "VAC_OFF","LIFT_PL","CONV2",
-    "H_J1","BO_J1","H_J23","BO_J23",
-    "DONE","EJECT","WAIT_PAL","EMERGENCY","MANUAL"
-  };
   char buf[350];
   snprintf(buf, sizeof(buf),
     "STATE=%s|MODE=%s|RUN=%d|HOME=%d|"
@@ -1190,10 +1209,10 @@ void setup() {
   pinMode(CAMBIEN1, INPUT_PULLUP); pinMode(CAMBIEN2, INPUT_PULLUP);
   pinMode(RESETHOME, INPUT_PULLUP);
 
-  // Initialize debounce for all input switches
-  db_am.init(AUTO_MAN);  db_emg.init(EMG);
-  db_start.init(PB_START); db_stop.init(PB_STOP);
-  db_rh.init(RESETHOME);
+  // Initialize debounce for all input switches (200ms for EMI-prone inputs)
+  db_am.init(AUTO_MAN, 100);  db_emg.init(EMG, 100);
+  db_start.init(PB_START, 200); db_stop.init(PB_STOP, 500);
+  db_rh.init(RESETHOME, 200);
   db_s1.init(CAMBIEN1, 5); db_s2.init(CAMBIEN2, 20);
   db_j1l.init(J1_JOG_L); db_j1r.init(J1_JOG_R);
   db_j2l.init(J2_JOG_L); db_j2r.init(J2_JOG_R);
@@ -1210,6 +1229,7 @@ void setup() {
   Serial.begin(115200);
   while (!Serial);
   loadConfig();
+  place_count = 1;  // Force single-place mode
   Serial.println("ROBOT_ARM_MEGA_READY");
   state = SYS_IDLE;
 }
@@ -1238,6 +1258,14 @@ void loop() {
   if (emg_pressed && !emergency) manualEmergencyStop();
   if (!emg_pressed && emergency && was_emg_pressed) manualReset();
   was_emg_pressed = emg_pressed;
+
+  // Disable motor drivers after idle timeout
+  for (int i = 0; i < 3; i++) {
+    if (movers[i].disable_at_ms > 0 && millis() >= movers[i].disable_at_ms) {
+      digitalWrite(ena_pins[i], HIGH);
+      movers[i].disable_at_ms = 0;
+    }
+  }
 
   // Update all movers (stepper motors)
   if (anyMoverActive()) {
@@ -1328,10 +1356,21 @@ void loop() {
     }
   }
 
-  // Auto mode: start/stop via PB_START / PB_STOP
+  // Auto mode: start/stop via PB_START / PB_STOP (with 500ms cooldown to filter EMI)
   if (auto_mode && !emergency) {
-    if (start_rise && !anyMoverActive()) { place_index = 0; system_running = true; enterState(SYS_WAIT_PALLET); }
-    if (stop_rise && system_running) { conv1_stop(); conv2_stop(); system_running = false; enterState(SYS_IDLE); }
+    static uint32_t last_start_stop_ms = 0;
+    if (start_rise && !anyMoverActive() && now - last_start_stop_ms >= 500) {
+      last_start_stop_ms = now;
+      place_index = 0; system_running = true;
+      EEPROM.write(EE_ADDR_AUTO_RESUME, 0x01);
+      enterState(SYS_WAIT_PALLET);
+    }
+    if (stop_rise && system_running && now - last_start_stop_ms >= 500) {
+      last_start_stop_ms = now;
+      conv1_stop(); conv2_stop(); system_running = false;
+      EEPROM.write(EE_ADDR_AUTO_RESUME, 0x00);
+      enterState(SYS_IDLE);
+    }
     if (resethome_pressed && !anyMoverActive()) manualHomeAll();
   }
   // Always run state machine (handles both auto cycle and manual homing sequence)
