@@ -211,7 +211,8 @@ struct {
   bool active;
   int32_t targets[3];
   int8_t joint_idx;
-} ik_move = {false, {0, 0, 0}, -1};
+  bool suppress_ik_done;
+} ik_move = {false, {0, 0, 0}, -1, false};
 
 // Pending ik_move after reaching home (for MOVEJ/MOVEXYZ homing-first)
 struct {
@@ -226,6 +227,8 @@ const uint32_t VACUUM_ON_DELAY_MS  = 500;
 const uint32_t VACUUM_OFF_DELAY_MS = 500;
 const uint32_t CONVEYOR2_RUN_MS    = 1000;
 const uint32_t DOUBLE_CLICK_MS     = 600;
+const uint32_t CONV1_RUN_TIMEOUT_MS = 8000;
+const uint32_t WAIT_PALLET_TIMEOUT_MS = 8000;
 
 // ===================== STATE MACHINE =====================
 enum SystemState {
@@ -542,7 +545,7 @@ void moveToWithHome(int joint, int32_t target) {
 void enterState(SystemState new_state) {
   Serial.print(">> "); Serial.println(state_names[new_state]);
   switch (state) {
-    case SYS_CONVEYOR1_RUN: conv1_stop(); break;
+    case SYS_CONVEYOR1_RUN: break;
     case SYS_CONVEYOR2_RUN: conv2_stop(); break;
     case SYS_WAIT_PALLET: conv2_stop(); break;
     default: break;
@@ -551,20 +554,15 @@ void enterState(SystemState new_state) {
   timer_start = 0;
 
   switch (new_state) {
-    case SYS_IDLE: system_running = false; break;
+    case SYS_IDLE: conv1_stop(); system_running = false; break;
     case SYS_HOMING:
       initial_homing = true;
       state = SYS_RETURN_HOME_J23;
       startMove(JOINT_2, DIR_HOME[1], -1, HOME_SPEED_US, true);
       startMove(JOINT_3, DIR_HOME[2], -1, HOME_SPEED_US, true);
       break;
-    case SYS_CONVEYOR1_RUN: {
-      conv1_run();
-      cb1_last = digitalRead(CAMBIEN1);
-      cb1_fell = (cb1_last == LOW);
-      timer_start = millis();
-      break;
-    }
+    case SYS_CONVEYOR1_RUN:
+      conv1_run(); cb1_last = HIGH; cb1_fell = false; timer_start = millis(); break;
     case SYS_MOVE_TO_PICK: {
       int32_t a_j2 = (pick_j2 > 0) ? max(0L, pick_j2 - (int32_t)APPROACH_OFFSET) : min(0L, pick_j2 + (int32_t)APPROACH_OFFSET);
       int32_t a_j3 = (pick_j3 > 0) ? max(0L, pick_j3 - (int32_t)APPROACH_OFFSET) : min(0L, pick_j3 + (int32_t)APPROACH_OFFSET);
@@ -573,11 +571,13 @@ void enterState(SystemState new_state) {
         ik_move.active = true;
         ik_move.targets[0] = pick_j1; ik_move.targets[1] = pick_j2; ik_move.targets[2] = pick_j3;
         ik_move.joint_idx = -1;
+        ik_move.suppress_ik_done = false;
       } else {
         pick_approach_phase = 0;
         ik_move.active = true;
         ik_move.targets[0] = pick_j1; ik_move.targets[1] = a_j2; ik_move.targets[2] = a_j3;
         ik_move.joint_idx = -1;
+        ik_move.suppress_ik_done = true;
       }
       advanceIKMove();
       break;
@@ -605,8 +605,10 @@ void enterState(SystemState new_state) {
     }
     case SYS_VACUUM_OFF:
       initial_homing = false;
+      digitalWrite(BOM, LOW); vacuum_on = false;
+      delay(200);
       timer_start = millis(); timer_duration = VACUUM_OFF_DELAY_MS;
-      digitalWrite(BOM, LOW); vacuum_on = false; break;
+      break;
     case SYS_LIFT_AFTER_PLACE: {
       int32_t lj2 = (joint_pos[1] > 0) ? max(0L, joint_pos[1] - (int32_t)LIFT_REDUCTION_STEPS) : min(0L, joint_pos[1] + (int32_t)LIFT_REDUCTION_STEPS);
       int32_t lj3 = (joint_pos[2] > 0) ? max(0L, joint_pos[2] - (int32_t)LIFT_REDUCTION_STEPS) : min(0L, joint_pos[2] + (int32_t)LIFT_REDUCTION_STEPS);
@@ -669,17 +671,25 @@ void runAutoStateMachine() {
       if (system_running) enterState(SYS_WAIT_PALLET);
       break;
     case SYS_CONVEYOR1_RUN: {
-      bool cb1_now = digitalRead(CAMBIEN1);
+      bool cb1_now = db_s1.read();
       if (!cb1_fell) {
-        if (cb1_last == HIGH && cb1_now == LOW) { cb1_fell = true; Serial.println("CB1 FELL"); }
+        if (cb1_last == HIGH && cb1_now == LOW) { cb1_fell = true; }
       } else {
         if (cb1_last == LOW && cb1_now == HIGH) {
           conv1_stop();
           Serial.println("CB1 RISE -> PICK");
+          delay(200);
           enterState(SYS_MOVE_TO_PICK);
+          break;
         }
       }
       cb1_last = cb1_now;
+      if (millis() - timer_start >= CONV1_RUN_TIMEOUT_MS) {
+        conv1_stop();
+        delay(200);
+        Serial.println("CONV1_TIMEOUT -> PICK");
+        enterState(SYS_MOVE_TO_PICK);
+      }
       break;
     }
     case SYS_MOVE_TO_PICK:
@@ -690,6 +700,7 @@ void runAutoStateMachine() {
         ik_move.targets[1] = pick_j2;
         ik_move.targets[2] = pick_j3;
         ik_move.joint_idx = -1;
+        ik_move.suppress_ik_done = false;
         advanceIKMove();
       } else {
         pick_approach_phase = -1;
@@ -749,9 +760,9 @@ void runAutoStateMachine() {
         conv2_stop();
         pallet_cleared = false;
         enterState(SYS_CONVEYOR1_RUN);
-      } else if (millis() - timer_start >= 10000) {
-        timer_start = millis();
-        conv1_run(); conv2_run();
+      } else if (millis() - timer_start >= WAIT_PALLET_TIMEOUT_MS) {
+        pallet_cleared = false;
+        enterState(SYS_CONVEYOR1_RUN);
       }
       break;
     default: break;
@@ -798,7 +809,7 @@ void onMoveComplete(JointIndex joint) {
     }
     // All joints reached final target
     ik_move.active = false;
-    Serial.println("IK_DONE");
+    if (!ik_move.suppress_ik_done) Serial.println("IK_DONE");
     if (pending_ik.active) {
       ik_move.active = true;
       ik_move.joint_idx = -1;
@@ -825,11 +836,12 @@ static void advanceIKMove() {
         movers[i].settle_until_ms = 0;
         moveTo((JointIndex)i, ik_move.targets[i]);
         any_moving = true;
+        delay(50);
       }
     }
     if (!any_moving) {
       ik_move.active = false;
-      Serial.println("IK_DONE");
+      if (!ik_move.suppress_ik_done) Serial.println("IK_DONE");
       if (pending_ik.active) {
         ik_move.active = true;
         ik_move.joint_idx = -1;
@@ -1204,7 +1216,7 @@ void setup() {
   pinMode(RESETHOME, INPUT_PULLUP);
 
   // Initialize debounce for all input switches
-  db_am.init(AUTO_MAN);  db_emg.init(EMG);
+  db_am.init(AUTO_MAN);  db_emg.init(EMG, 200);
   db_start.init(PB_START); db_stop.init(PB_STOP);
   db_rh.init(RESETHOME);
   db_s1.init(CAMBIEN1, 5); db_s2.init(CAMBIEN2, 20);
