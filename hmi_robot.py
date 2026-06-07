@@ -152,9 +152,6 @@ class SerialWorker:
                     self.config_data[f"place{idx}_j1"] = vals[0]
                     self.config_data[f"place{idx}_j2"] = vals[1]
                     self.config_data[f"place{idx}_j3"] = vals[2]
-        elif line.startswith("BATCH="):
-            self.config_data["batch"] = line[6:]
-
     def _parse_xyz(self, line):
         vals = line[4:].split(",")
         if len(vals) == 3:
@@ -202,7 +199,6 @@ class HmiApp:
         self._prev_emg = 0
         self._prev_jp = [None, None, None]
         self._jdir = ["", "", ""]
-        self._batch_focus = False
         self._placen_focus = False
         self.auto_refresh_id = None
         self._xyz = [tk.StringVar(value="--"), tk.StringVar(value="--"), tk.StringVar(value="--")]
@@ -404,19 +400,6 @@ class HmiApp:
         ttk.Button(fo_auto, text="HOME", width=7, command=lambda: self.send_cmd("HOME")).pack(side=tk.LEFT, padx=1)
         self.btn_mode = ttk.Button(fo_auto, text="→MANUAL", command=lambda: self.send_cmd("MODE"))
         self.btn_mode.pack(side=tk.LEFT, padx=1)
-        bf_batch = ttk.Frame(auto)
-        bf_batch.pack(pady=2, fill=tk.X)
-        ttk.Label(bf_batch, text="Đơn hàng:").pack(side=tk.LEFT)
-        self.batch_var = tk.StringVar(value="1")
-        self.batch_spin = ttk.Spinbox(bf_batch, from_=1, to=999, width=5, textvariable=self.batch_var)
-        self.batch_spin.pack(side=tk.LEFT, padx=2)
-        self.batch_spin.bind("<Return>", lambda e: self._send_batch())
-        self.batch_spin.bind("<FocusIn>", lambda e: setattr(self, '_batch_focus', True))
-        self.batch_spin.bind("<FocusOut>", lambda e: setattr(self, '_batch_focus', False))
-        ttk.Button(bf_batch, text="OK", width=3, command=self._send_batch).pack(side=tk.LEFT)
-        ttk.Label(bf_batch, text="Còn:").pack(side=tk.LEFT, padx=(6, 2))
-        self.lbl_batch_remain = ttk.Label(bf_batch, text="0")
-        self.lbl_batch_remain.pack(side=tk.LEFT)
         emg_reset = ttk.Frame(auto)
         emg_reset.pack(pady=2, fill=tk.X)
         emg = tk.Button(emg_reset, text="DỪNG KHẨN CẤP", command=lambda: self.send_cmd("EMG"),
@@ -526,11 +509,7 @@ class HmiApp:
 
         cfg_bot = ttk.Frame(setup)
         cfg_bot.pack(fill=tk.X, padx=5, pady=2)
-        ttk.Label(cfg_bot, text="Batch:").pack(side=tk.LEFT)
-        self._cfg_batch_var = tk.StringVar(value="1")
-        ttk.Spinbox(cfg_bot, from_=1, to=999, width=5, textvariable=self._cfg_batch_var).pack(side=tk.LEFT, padx=1)
-        ttk.Button(cfg_bot, text="OK", width=3, command=lambda: self.send_cmd(f"BATCH{self._cfg_batch_var.get()}")).pack(side=tk.LEFT)
-        ttk.Label(cfg_bot, text="PlaceN:").pack(side=tk.LEFT, padx=(10, 0))
+        ttk.Label(cfg_bot, text="PlaceN:").pack(side=tk.LEFT, padx=5)
         self._cfg_placen_var = tk.StringVar(value="1")
         ttk.Spinbox(cfg_bot, from_=1, to=10, width=3, textvariable=self._cfg_placen_var).pack(side=tk.LEFT, padx=1)
         ttk.Button(cfg_bot, text="OK", width=3, command=lambda: self.send_cmd(f"PLACEN{self._cfg_placen_var.get()}")).pack(side=tk.LEFT)
@@ -604,9 +583,6 @@ class HmiApp:
     def _save_place(self):
         idx = self.place_idx_var.get()
         self.send_cmd(f"SETPLACE{idx}")
-
-    def _send_batch(self):
-        self.send_cmd(f"BATCH{self.batch_var.get()}")
 
     def _send_placen(self):
         self.send_cmd(f"PLACEN{self.place_n_var.get()}")
@@ -730,8 +706,6 @@ class HmiApp:
             v = cfg.get(f"place{idx}_j{i}")
             if v is not None:
                 self._cfg_place[f"J{i}"].set(v)
-        if "batch" in cfg:
-            self._cfg_batch_var.set(cfg["batch"])
         if "placen" in cfg:
             self._cfg_placen_var.set(cfg["placen"])
         self.lbl_cfg_status.config(text=f"Đã lấy (idx={idx})", foreground="green")
@@ -828,12 +802,6 @@ class HmiApp:
                     foreground="green" if h=='1' else "red")
                 pc = data.get("PC","0")
                 self.lbl_parts.config(text=f"SP: {pc}")
-
-                bs = data.get("BS","1")
-                br = data.get("BR","0")
-                if not self._batch_focus:
-                    self.batch_var.set(bs)
-                self.lbl_batch_remain.config(text=br)
 
                 pi = data.get("PI","0")
                 pn = data.get("PCNT","1")

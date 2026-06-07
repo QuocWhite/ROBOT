@@ -104,7 +104,7 @@ int32_t place_j3[MAX_PLACES] = {827};
 uint8_t place_count = 1;
 uint8_t place_index = 0;
 
-uint16_t batch_size = 1000;
+
 
 // Speed (microseconds between steps — lower = faster)
 // Configurable via SPEEDJ1/J2/J3 serial commands, saved to EEPROM
@@ -255,7 +255,6 @@ uint32_t timer_start = 0;
 uint32_t timer_duration = 0;
 bool vacuum_on = false;
 uint32_t part_count = 0;
-uint16_t order_remaining = 0;
 
 bool cb1_last = HIGH;
 bool cb1_fell = false;
@@ -621,7 +620,6 @@ void enterState(SystemState new_state) {
       place_index++;
       if (place_index >= place_count) {
         place_index = 0;
-        if (order_remaining > 0) order_remaining--;
       }
       break;
     case SYS_EJECT_PALLET:
@@ -714,7 +712,6 @@ void runAutoStateMachine() {
     case SYS_CYCLE_DONE:
       if (millis() - timer_start >= timer_duration) {
         if (place_index == 0) { enterState(SYS_EJECT_PALLET); }
-        else if (order_remaining == 0) { system_running = false; enterState(SYS_IDLE); }
         else { enterState(SYS_CONVEYOR1_RUN); }
       }
       break;
@@ -924,7 +921,7 @@ String serial_buffer;
 
 void processSerialCommand(const String &cmd) {
   if (cmd == "START") {
-    if (auto_mode && !anyMoverActive()) { order_remaining = batch_size; place_index = 0; system_running = true; enterState(SYS_WAIT_PALLET); }
+    if (auto_mode && !anyMoverActive()) { place_index = 0; system_running = true; enterState(SYS_WAIT_PALLET); }
   } else if (cmd == "STOP" && auto_mode) { conv1_stop(); conv2_stop(); system_running = false; enterState(SYS_IDLE);
   } else if (cmd == "EMG") { manualEmergencyStop();
   } else if (cmd == "RESET") { manualReset();
@@ -963,10 +960,7 @@ void processSerialCommand(const String &cmd) {
   } else if (cmd == "C2FWD") { conv2_dir_fwd = true;
   } else if (cmd == "C2REV") { conv2_dir_fwd = false;
   } else if (cmd == "STATUS") { reportStatus(); }
-  else if (cmd.startsWith("BATCH")) {
-    uint16_t v = cmd.substring(5).toInt();
-    if (v >= 1) { batch_size = v; saveConfig(); }
-  } else if (cmd == "SETPICK") {
+  else if (cmd == "SETPICK") {
     if (!auto_mode) { pick_j1 = joint_pos[0]; pick_j2 = joint_pos[1]; pick_j3 = joint_pos[2]; saveConfig(); }
   } else if (cmd.startsWith("SETPLACE")) {
     if (!auto_mode) {
@@ -990,7 +984,6 @@ void processSerialCommand(const String &cmd) {
       Serial.print(place_j2[i]); Serial.print(","); Serial.println(place_j3[i]);
     }
     Serial.print("PLACEN="); Serial.println(place_count);
-    Serial.print("BATCH="); Serial.println(batch_size);
   } else if (cmd.startsWith("SPEEDJ1 ")) {
     uint16_t v = cmd.substring(8).toInt();
     if (v >= 100 && v <= 5000) { SPEED_US_J1 = v; saveConfig(); Serial.println("SPEED_OK"); }
@@ -1097,7 +1090,7 @@ void reportStatus() {
     "C1D=%d|C2D=%d|"
     "JL=%d|JR=%d|J2L=%d|J2R=%d|J3L=%d|J3R=%d|"
     "AM=%d|ST=%d|SP=%d|RH=%d|"
-    "BS=%d|BR=%d|PI=%d|PCNT=%d",
+    "PI=%d|PCNT=%d",
     state_names[state], auto_mode?"AUTO":"MANUAL",
     system_running, all_homed,
     joint_pos[0], joint_homed[0],
@@ -1115,7 +1108,6 @@ void reportStatus() {
     db_start.read()==LOW?1:0,
     db_stop.read()==LOW?1:0,
     db_rh.read()==LOW?1:0,
-    batch_size, order_remaining,
     place_index, place_count
   );
   Serial.println(buf);
@@ -1129,7 +1121,6 @@ static void saveConfig() {
   EEPROM.put(EE_ADDR_PICK_J2, pick_j2);
   EEPROM.put(EE_ADDR_PICK_J3, pick_j3);
   EEPROM.write(EE_ADDR_PLACE_CNT, place_count);
-  EEPROM.put(EE_ADDR_BATCH, batch_size);
   for (uint8_t i = 0; i < MAX_PLACES; i++) {
     int32_t addr1 = EE_ADDR_PLACE_J1 + i * sizeof(int32_t);
     int32_t addr2 = EE_ADDR_PLACE_J2 + i * sizeof(int32_t);
@@ -1156,9 +1147,6 @@ static void loadConfig() {
   EEPROM.get(EE_ADDR_PICK_J3, pick_j3);
   uint8_t cnt = EEPROM.read(EE_ADDR_PLACE_CNT);
   if (cnt >= 1 && cnt <= MAX_PLACES) place_count = cnt;
-  uint16_t bs;
-  EEPROM.get(EE_ADDR_BATCH, bs);
-  if (bs >= 1) batch_size = bs;
   for (uint8_t i = 0; i < MAX_PLACES; i++) {
     int32_t addr1 = EE_ADDR_PLACE_J1 + i * sizeof(int32_t);
     int32_t addr2 = EE_ADDR_PLACE_J2 + i * sizeof(int32_t);
@@ -1167,8 +1155,8 @@ static void loadConfig() {
     EEPROM.get(addr2, place_j2[i]);
     EEPROM.get(addr3, place_j3[i]);
   }
-  // Force single-place mode — multi-place not supported yet
-  place_count = 1;
+  // Ensure valid place_count (1..MAX_PLACES)
+  if (place_count < 1 || place_count > MAX_PLACES) place_count = 1;
   // Load speed configuration
   uint16_t spd;
   EEPROM.get(EE_ADDR_SPEED_J1, spd); if (spd >= 100) SPEED_US_J1 = spd;
@@ -1342,7 +1330,7 @@ void loop() {
 
   // Auto mode: start/stop via PB_START / PB_STOP
   if (auto_mode && !emergency) {
-    if (start_rise && !anyMoverActive()) { order_remaining = batch_size; place_index = 0; system_running = true; enterState(SYS_WAIT_PALLET); }
+    if (start_rise && !anyMoverActive()) { place_index = 0; system_running = true; enterState(SYS_WAIT_PALLET); }
     if (stop_rise && system_running) { conv1_stop(); conv2_stop(); system_running = false; enterState(SYS_IDLE); }
     if (resethome_pressed && !anyMoverActive()) manualHomeAll();
   }
