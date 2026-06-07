@@ -1,0 +1,87 @@
+================================================================================
+                     CODING CONVENTION — LibManager Project
+================================================================================
+
+1. NAMING CONVENTIONS
+--------------------------------------------------------------------------------
+  + Classes / Structs      : PascalCase            (e.g., StudentRecord)
+  + Functions / Methods    : camelCase starting     (e.g., calculateSum(),
+                             with a verb              printData())
+  + Variables              : snake_case             (e.g., total_amount)
+  + Constants / Macros     : UPPER_CASE             (e.g., MAX_BUFFER_SIZE)
+  + Private members        : m_ prefix              (e.g., m_age, m_name)
+  + Enums + enumerators    : PascalCase for enum    (e.g., enum class BookGenre
+                             name, UPPER_CASE for     { FICTION, NON_FICTION })
+                             values
+  + Namespace              : lowercase, short       (e.g., libmgr::book::)
+  + File names             : PascalCase matching    (e.g., BookService.h,
+                             class name               BookService.cpp)
+
+2. FORMATTING & LAYOUT
+--------------------------------------------------------------------------------
+  + Indentation            : 4 spaces (no tabs)
+  + Line Length            : max 100 characters
+  + Function Length        : 20 - 50 lines per function
+  + Brace Placement        : same line for functions/if/for/while
+                               e.g., if (condition) {
+                                   doSomething();
+                               }
+  + Pointer / Reference    : aligned with type      (int* ptr, const string& ref)
+  + Spacing                : one space after if/for/while/switch
+                             no space inside parentheses: if (x) not if ( x )
+                             spaces around binary operators: a + b, not a+b
+
+3. FILE & INCLUDE STRUCTURE
+--------------------------------------------------------------------------------
+  + Extensions             : .hpp / .cpp for C++
+  + Header Guards          : #pragma once
+  + Include Order          : 1) C standard libraries
+                             2) C++ standard libraries
+                             3) Third-party libraries (e.g., mysql.h)
+                             4) Project headers (relative path)
+  + One Class Per File     : each class gets its own .hpp and .cpp pair
+  + Forward Declarations   : prefer over #include in headers when possible
+
+4. ERROR HANDLING
+--------------------------------------------------------------------------------
+  + Return values          : use bool or Result<T> struct for expected failures
+  + Exceptions             : throw only for unexpected / fatal errors
+  + Database errors        : always check MySQL return codes, wrap in try-catch
+  + Null checks            : check pointers before dereferencing
+  + Never use              : assert() in production code
+
+
+5. COMMENTS
+--------------------------------------------------------------------------------
+  + Function header        : placed before each function:
+      /**
+       * Overview : what this function does
+       * Input    : parameter description
+       * Output   : return value / side effects
+       */
+  + Inline comments        : only for non-obvious logic (explain "why", not "what")
+  + Avoid                  : commented-out code — delete it
+
+6. SAFETY & BEST PRACTICES
+--------------------------------------------------------------------------------
+  + No magic numbers       : use const / constexpr with descriptive names
+  + Initialize always      : int count = 0;   not   int count;
+  + nullptr over NULL      : use nullptr (C++11+) not NULL or 0
+  + Smart pointers         : use std::unique_ptr / std::shared_ptr instead of
+                             raw new/delete
+  + const correctness      : mark member functions const when they don't mutate
+  + Pass by reference      : pass objects as const& (not by value) unless modified
+
+7. GIT COMMIT CONVENTION
+--------------------------------------------------------------------------------
+  Format:  type(scope): brief description
+
+  Types:   feat, fix, refactor, docs, style, test, chore
+  Example: feat(book): add search by ISBN
+           fix(borrow): correct fine calculation for weekends
+
+8. TEST CONVENTION
+--------------------------------------------------------------------------------
+  + File naming            : test_<ModuleName>.cpp
+  + Test framework         : doctest or Catch2 (header-only, easy to set up)
+  + Test coverage          : at least one test per public function

@@ -1,0 +1,978 @@
+[12:27:33.611] 2  D16 J1 Trái
+[12:27:33.611] 17  J1_JOG_R
+[12:27:33.611] === INPUT TEST ===
+[12:27:33.611] 16 inputs: 6 jog, 3 limit, 4 system, 2 sensor, 1 reset
+[12:27:33.611] LOW = active/pressed, HIGH = inactive/open
+[12:27:33.611] Commands: STATUS, MONITOR, POLL_MS <n>
+[12:27:33.611] Pin  Name          State  Changes  Info
+[12:27:33.611] ---  ------------  -----  -------  -----------------------------
+[12:27:33.612] --- Snapshot ---
+[12:27:33.612] Pin  Name          State  Changes  Info
+[12:27:33.612] ---  ------------  -----  -------  -----------------------------
+[12:27:33.612] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:33.612] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:33.612] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:33.612] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:33.613] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:33.613] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:33.613] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:33.613] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:33.613] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:33.613] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:33.614] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:33.614] 27  PB_START      OPEN         0  D27 Start
+[12:27:33.614] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:33.614] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:33.614] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:33.614] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:33.614] ----------------
+[12:27:34.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:34.526] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:34.529] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:34.534] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:34.537] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:34.542] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:34.545] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:34.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:34.553] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:34.559] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:34.561] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:34.567] 27  PB_START      OPEN         0  D27 Start
+[12:27:34.570] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:34.575] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:34.578] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:34.583] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:36.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:36.526] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:36.529] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:36.534] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:36.537] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:36.542] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:36.545] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:36.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:36.553] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:36.558] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:36.561] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:36.567] 27  PB_START      OPEN         0  D27 Start
+[12:27:36.569] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:36.575] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:36.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:36.583] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:38.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:38.526] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:38.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:38.534] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:38.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:38.542] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:38.545] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:38.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:38.553] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:38.558] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:38.561] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:38.566] 27  PB_START      OPEN         0  D27 Start
+[12:27:38.569] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:38.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:38.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:38.583] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:40.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:40.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:40.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:40.534] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:40.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:40.542] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:40.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:40.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:40.553] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:40.558] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:40.561] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:40.566] 27  PB_START      OPEN         0  D27 Start
+[12:27:40.569] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:40.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:40.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:40.583] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:42.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:42.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:42.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:42.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:42.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:42.542] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:42.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:42.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:42.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:42.558] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:42.561] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:42.566] 27  PB_START      OPEN         0  D27 Start
+[12:27:42.569] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:42.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:42.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:42.583] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:44.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:44.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:44.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:44.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:44.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:44.541] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:44.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:44.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:44.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:44.558] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:44.560] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:44.566] 27  PB_START      OPEN         0  D27 Start
+[12:27:44.569] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:44.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:44.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:44.583] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:46.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:46.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:46.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:46.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:46.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:46.541] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:46.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:46.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:46.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:46.558] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:46.560] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:46.566] 27  PB_START      OPEN         0  D27 Start
+[12:27:46.568] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:46.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:46.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:46.582] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:48.519] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:48.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:48.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:48.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:48.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:48.541] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:48.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:48.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:48.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:48.557] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:48.560] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:48.566] 27  PB_START      OPEN         0  D27 Start
+[12:27:48.568] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:48.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:48.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:48.582] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:50.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:50.526] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:50.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:50.534] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:50.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:50.542] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:50.545] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:50.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:50.553] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:50.558] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:50.561] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:50.566] 27  PB_START      OPEN         0  D27 Start
+[12:27:50.569] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:50.575] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:50.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:50.583] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:52.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:52.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:52.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:52.534] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:52.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:52.542] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:52.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:52.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:52.553] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:52.558] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:52.561] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:52.566] 27  PB_START      OPEN         0  D27 Start
+[12:27:52.569] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:52.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:52.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:52.583] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:54.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:54.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:54.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:54.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:54.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:54.542] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:54.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:54.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:54.553] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:54.558] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:54.561] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:54.566] 27  PB_START      OPEN         0  D27 Start
+[12:27:54.569] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:54.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:54.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:54.583] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:56.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:27:56.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:27:56.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:27:56.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:27:56.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:27:56.541] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:27:56.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:27:56.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:27:56.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:27:56.558] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:27:56.561] 26  EMG           ACTIVE       0  D26 Emergency
+[12:27:56.566] 27  PB_START      OPEN         0  D27 Start
+[12:27:56.569] 28  PB_STOP       OPEN         0  D28 Stop
+[12:27:56.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:27:56.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:27:56.583] 31  RESETHOME     OPEN         0  D31 ResetHome
+[12:27:58.118] CHANGE D27 Start: ACTIVE  (LOW)
+[12:27:58.519] CHANGE D27 Start: INACTIVE (HIGH)
+[12:28:00.319] CHANGE D31 ResetHome: ACTIVE  (LOW)
+[12:28:00.519] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:28:00.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:28:00.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:28:00.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:28:00.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:28:00.541] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:28:00.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:00.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:00.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:00.557] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:28:00.560] 26  EMG           ACTIVE       0  D26 Emergency
+[12:28:00.566] 27  PB_START      OPEN         2  D27 Start
+[12:28:00.568] 28  PB_STOP       OPEN         0  D28 Stop
+[12:28:00.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:00.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:00.582] 31  RESETHOME     ACTIVE       1  D31 ResetHome
+[12:28:00.720] CHANGE D31 ResetHome: INACTIVE (HIGH)
+[12:28:01.117] CHANGE D28 Stop: ACTIVE  (LOW)
+[12:28:01.519] CHANGE D28 Stop: INACTIVE (HIGH)
+[12:28:02.319] CHANGE D26 Emergency: INACTIVE (HIGH)
+[12:28:02.519] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:28:02.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:28:02.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:28:02.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:28:02.535] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:28:02.541] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:28:02.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:02.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:02.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:02.557] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:28:02.560] 26  EMG           OPEN         1  D26 Emergency
+[12:28:02.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:02.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:02.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:02.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:02.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:03.320] CHANGE D26 Emergency: ACTIVE  (LOW)
+[12:28:04.519] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:28:04.524] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:28:04.527] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:28:04.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:28:04.535] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:28:04.541] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:28:04.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:04.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:04.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:04.557] 25  AUTO_MAN      OPEN         0  D25 Auto/Man
+[12:28:04.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:04.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:04.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:04.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:04.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:04.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:05.319] CHANGE D25 Auto/Man: ACTIVE  (LOW)
+[12:28:05.919] CHANGE D25 Auto/Man: INACTIVE (HIGH)
+[12:28:06.520] 16  J1_JOG_L      OPEN         0  D16 J1 Trái
+[12:28:06.525] 17  J1_JOG_R      OPEN         0  D17 J1 Phải
+[12:28:06.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:28:06.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:28:06.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:28:06.542] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:28:06.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:06.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:06.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:06.558] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:06.561] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:06.566] 27  PB_START      OPEN         2  D27 Start
+[12:28:06.569] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:06.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:06.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:06.583] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:07.519] CHANGE D16 J1 Trái: ACTIVE  (LOW)
+[12:28:07.719] CHANGE D16 J1 Trái: INACTIVE (HIGH)
+[12:28:07.919] CHANGE D17 J1 Phải: ACTIVE  (LOW)
+[12:28:08.119] CHANGE D17 J1 Phải: INACTIVE (HIGH)
+[12:28:08.520] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:08.525] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:08.528] 18  J2_JOG_L      OPEN         0  D18 J2 Trái
+[12:28:08.533] 19  J2_JOG_R      OPEN         0  D19 J2 Phải
+[12:28:08.536] 20  J3_JOG_L      OPEN         0  D20 J3 Trái
+[12:28:08.541] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:28:08.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:08.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:08.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:08.558] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:08.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:08.566] 27  PB_START      OPEN         2  D27 Start
+[12:28:08.569] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:08.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:08.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:08.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:08.918] CHANGE D18 J2 Trái: ACTIVE  (LOW)
+[12:28:09.319] CHANGE D18 J2 Trái: INACTIVE (HIGH)
+[12:28:09.519] CHANGE D19 J2 Phải: ACTIVE  (LOW)
+[12:28:09.719] CHANGE D19 J2 Phải: INACTIVE (HIGH)
+[12:28:10.119] CHANGE D20 J3 Trái: ACTIVE  (LOW)
+[12:28:10.320] CHANGE D20 J3 Trái: INACTIVE (HIGH)
+[12:28:10.520] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:10.525] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:10.528] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:10.533] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:10.536] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:10.541] 21  J3_JOG_R      OPEN         0  D21 J3 Phải
+[12:28:10.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:10.550] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:10.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:10.558] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:10.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:10.566] 27  PB_START      OPEN         2  D27 Start
+[12:28:10.569] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:10.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:10.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:10.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:10.719] CHANGE D21 J3 Phải: ACTIVE  (LOW)
+[12:28:10.919] CHANGE D21 J3 Phải: INACTIVE (HIGH)
+[12:28:12.520] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:12.525] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:12.528] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:12.533] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:12.536] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:12.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:12.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:12.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:12.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:12.558] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:12.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:12.566] 27  PB_START      OPEN         2  D27 Start
+[12:28:12.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:12.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:12.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:12.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:14.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:14.525] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:14.528] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:14.533] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:14.536] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:14.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:14.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:14.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:14.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:14.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:14.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:14.566] 27  PB_START      OPEN         2  D27 Start
+[12:28:14.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:14.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:14.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:14.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:16.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:16.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:16.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:16.533] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:16.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:16.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:16.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:16.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:16.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:16.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:16.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:16.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:16.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:16.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:16.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:16.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:18.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:18.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:18.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:18.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:18.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:18.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:18.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:18.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:18.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:18.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:18.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:18.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:18.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:18.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:18.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:18.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:20.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:20.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:20.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:20.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:20.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:20.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:20.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:20.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:20.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:20.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:20.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:20.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:20.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:20.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:20.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:20.581] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:22.520] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:22.525] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:22.528] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:22.533] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:22.536] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:22.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:22.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:22.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:22.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:22.558] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:22.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:22.566] 27  PB_START      OPEN         2  D27 Start
+[12:28:22.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:22.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:22.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:22.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:24.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:24.525] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:24.528] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:24.533] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:24.536] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:24.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:24.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:24.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:24.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:24.558] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:24.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:24.566] 27  PB_START      OPEN         2  D27 Start
+[12:28:24.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:24.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:24.577] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:24.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:26.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:26.525] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:26.528] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:26.533] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:26.536] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:26.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:26.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:26.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:26.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:26.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:26.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:26.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:26.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:26.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:26.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:26.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:28.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:28.525] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:28.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:28.533] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:28.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:28.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:28.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:28.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:28.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:28.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:28.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:28.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:28.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:28.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:28.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:28.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:30.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:30.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:30.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:30.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:30.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:30.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:30.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:30.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:30.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:30.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:30.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:30.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:30.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:30.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:30.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:30.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:32.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:32.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:32.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:32.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:32.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:32.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:32.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:32.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:32.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:32.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:32.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:32.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:32.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:32.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:32.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:32.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:34.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:34.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:34.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:34.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:34.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:34.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:34.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:34.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:34.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:34.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:34.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:34.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:34.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:34.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:34.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:34.581] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:36.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:36.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:36.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:36.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:36.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:36.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:36.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:36.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:36.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:36.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:36.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:36.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:36.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:36.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:36.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:36.581] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:38.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:38.525] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:38.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:38.533] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:38.536] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:38.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:38.544] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:38.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:38.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:38.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:38.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:38.566] 27  PB_START      OPEN         2  D27 Start
+[12:28:38.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:38.574] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:38.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:38.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:40.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:40.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:40.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:40.533] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:40.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:40.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:40.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:40.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:40.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:40.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:40.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:40.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:40.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:40.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:40.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:40.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:42.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:42.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:42.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:42.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:42.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:42.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:42.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:42.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:42.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:42.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:42.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:42.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:42.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:42.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:42.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:42.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:44.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:44.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:44.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:44.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:44.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:44.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:44.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:44.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:44.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:44.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:44.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:44.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:44.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:44.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:44.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:44.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:46.519] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:46.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:46.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:46.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:46.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:46.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:46.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:46.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:46.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:46.557] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:46.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:46.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:46.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:46.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:46.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:46.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:48.518] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:48.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:48.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:48.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:48.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:48.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:48.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:48.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:48.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:48.556] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:48.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:48.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:48.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:48.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:48.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:48.581] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:50.518] 16  J1_JOG_L      OPEN         2  D16 J1 Trái
+[12:28:50.524] 17  J1_JOG_R      OPEN         2  D17 J1 Phải
+[12:28:50.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:50.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:50.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:50.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:50.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:50.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:50.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:50.556] 25  AUTO_MAN      OPEN         2  D25 Auto/Man
+[12:28:50.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:50.564] 27  PB_START      OPEN         2  D27 Start
+[12:28:50.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:50.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:50.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:50.581] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:51.118] CHANGE D17 J1 Phải: ACTIVE  (LOW)
+[12:28:51.319] CHANGE D17 J1 Phải: INACTIVE (HIGH)
+[12:28:51.919] CHANGE D16 J1 Trái: ACTIVE  (LOW)
+[12:28:52.118] CHANGE D16 J1 Trái: INACTIVE (HIGH)
+[12:28:52.318] CHANGE D17 J1 Phải: ACTIVE  (LOW)
+[12:28:52.518] CHANGE D17 J1 Phải: INACTIVE (HIGH)
+[12:28:53.718] CHANGE D25 Auto/Man: ACTIVE  (LOW)
+[12:28:54.519] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:28:54.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:28:54.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:54.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:54.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:54.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:54.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:54.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:54.552] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:54.557] 25  AUTO_MAN      ACTIVE       3  D25 Auto/Man
+[12:28:54.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:54.565] 27  PB_START      OPEN         2  D27 Start
+[12:28:54.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:54.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:54.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:54.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:54.718] CHANGE D25 Auto/Man: INACTIVE (HIGH)
+[12:28:55.717] CHANGE D27 Start: ACTIVE  (LOW)
+[12:28:55.918] CHANGE D27 Start: INACTIVE (HIGH)
+[12:28:56.519] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:28:56.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:28:56.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:56.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:56.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:56.541] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:56.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:56.549] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:56.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:56.557] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:28:56.560] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:56.565] 27  PB_START      OPEN         4  D27 Start
+[12:28:56.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:56.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:56.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:56.582] 31  RESETHOME     OPEN         2  D31 ResetHome
+[12:28:56.718] CHANGE D31 ResetHome: ACTIVE  (LOW)
+[12:28:57.119] CHANGE D31 ResetHome: INACTIVE (HIGH)
+[12:28:57.318] CHANGE D31 ResetHome: ACTIVE  (LOW)
+[12:28:57.518] CHANGE D31 ResetHome: INACTIVE (HIGH)
+[12:28:57.918] CHANGE D31 ResetHome: ACTIVE  (LOW)
+[12:28:58.118] CHANGE D31 ResetHome: INACTIVE (HIGH)
+[12:28:58.519] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:28:58.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:28:58.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:28:58.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:28:58.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:28:58.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:28:58.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:28:58.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:28:58.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:28:58.557] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:28:58.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:28:58.565] 27  PB_START      OPEN         4  D27 Start
+[12:28:58.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:28:58.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:28:58.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:28:58.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:00.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:00.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:00.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:00.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:00.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:00.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:00.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:00.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:00.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:00.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:00.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:00.565] 27  PB_START      OPEN         4  D27 Start
+[12:29:00.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:00.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:00.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:00.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:02.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:02.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:02.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:02.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:02.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:02.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:02.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:02.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:02.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:02.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:02.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:02.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:02.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:02.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:02.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:02.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:04.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:04.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:04.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:04.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:04.534] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:04.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:04.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:04.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:04.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:04.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:04.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:04.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:04.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:04.572] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:04.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:04.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:06.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:06.523] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:06.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:06.531] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:06.534] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:06.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:06.542] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:06.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:06.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:06.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:06.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:06.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:06.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:06.572] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:06.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:06.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:08.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:08.523] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:08.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:08.531] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:08.534] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:08.539] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:08.542] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:08.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:08.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:08.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:08.558] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:08.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:08.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:08.572] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:08.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:08.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:10.519] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:10.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:10.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:10.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:10.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:10.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:10.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:10.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:10.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:10.557] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:10.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:10.565] 27  PB_START      OPEN         4  D27 Start
+[12:29:10.568] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:10.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:10.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:10.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:12.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:12.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:12.527] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:12.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:12.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:12.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:12.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:12.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:12.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:12.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:12.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:12.565] 27  PB_START      OPEN         4  D27 Start
+[12:29:12.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:12.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:12.576] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:12.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:14.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:14.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:14.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:14.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:14.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:14.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:14.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:14.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:14.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:14.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:14.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:14.565] 27  PB_START      OPEN         4  D27 Start
+[12:29:14.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:14.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:14.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:14.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:16.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:16.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:16.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:16.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:16.534] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:16.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:16.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:16.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:16.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:16.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:16.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:16.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:16.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:16.572] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:16.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:16.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:18.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:18.523] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:18.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:18.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:18.534] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:18.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:18.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:18.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:18.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:18.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:18.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:18.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:18.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:18.572] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:18.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:18.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:20.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:20.523] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:20.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:20.531] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:20.534] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:20.539] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:20.542] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:20.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:20.550] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:20.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:20.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:20.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:20.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:20.572] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:20.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:20.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:22.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:22.523] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:22.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:22.531] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:22.534] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:22.539] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:22.542] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:22.547] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:22.550] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:22.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:22.558] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:22.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:22.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:22.572] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:22.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:22.580] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:24.517] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:24.523] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:24.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:24.531] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:24.534] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:24.539] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:24.542] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:24.547] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:24.550] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:24.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:24.558] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:24.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:24.566] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:24.572] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:24.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:24.580] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:26.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:26.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:26.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:26.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:26.535] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:26.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:26.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:26.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:26.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:26.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:26.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:26.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:26.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:26.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:26.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:26.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:28.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:28.524] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:28.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:28.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:28.534] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:28.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:28.543] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:28.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:28.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:28.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:28.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:28.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:28.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:28.573] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:28.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:28.581] 31  RESETHOME     OPEN         8  D31 ResetHome
+[12:29:30.518] 16  J1_JOG_L      OPEN         4  D16 J1 Trái
+[12:29:30.523] 17  J1_JOG_R      OPEN         6  D17 J1 Phải
+[12:29:30.526] 18  J2_JOG_L      OPEN         2  D18 J2 Trái
+[12:29:30.532] 19  J2_JOG_R      OPEN         2  D19 J2 Phải
+[12:29:30.534] 20  J3_JOG_L      OPEN         2  D20 J3 Trái
+[12:29:30.540] 21  J3_JOG_R      OPEN         2  D21 J3 Phải
+[12:29:30.542] 22  CTHT1         OPEN         0  D22 Home J1
+[12:29:30.548] 23  CTHT2         OPEN         0  D23 Home J2
+[12:29:30.551] 24  CTHT3         OPEN         0  D24 Home J3
+[12:29:30.556] 25  AUTO_MAN      OPEN         4  D25 Auto/Man
+[12:29:30.559] 26  EMG           ACTIVE       2  D26 Emergency
+[12:29:30.564] 27  PB_START      OPEN         4  D27 Start
+[12:29:30.567] 28  PB_STOP       OPEN         2  D28 Stop
+[12:29:30.572] 29  CAMBIEN1      OPEN         0  D29 CBiến 1
+[12:29:30.575] 30  CAMBIEN2      OPEN         0  D30 CBiến 2
+[12:29:30.581] 31  RESETHOME     OPEN         8  D31 ResetHome
