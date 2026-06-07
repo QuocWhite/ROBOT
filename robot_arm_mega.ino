@@ -308,6 +308,16 @@ void manualHomeJoint(JointIndex joint);
 void onMoveComplete(JointIndex joint);
 void stopAllMoves();
 
+// ===================== STATE NAMES (for debug logging) =====================
+
+const char* state_names[] = {
+  "IDLE","HOMING","CONV1","PICK",
+  "VAC_ON","LIFT","PLACE",
+  "VAC_OFF","LIFT_PL","CONV2",
+  "H_J1","BO_J1","H_J23","BO_J23",
+  "DONE","EJECT","WAIT_PAL","EMERGENCY","MANUAL"
+};
+
 // ===================== STEPPER MOVER ENGINE =====================
 
 struct Mover {
@@ -530,6 +540,7 @@ void moveToWithHome(int joint, int32_t target) {
 // ===================== AUTO STATE MACHINE =====================
 
 void enterState(SystemState new_state) {
+  Serial.print(">> "); Serial.println(state_names[new_state]);
   switch (state) {
     case SYS_CONVEYOR1_RUN: conv1_stop(); break;
     case SYS_CONVEYOR2_RUN: conv2_stop(); break;
@@ -547,7 +558,13 @@ void enterState(SystemState new_state) {
       startMove(JOINT_2, DIR_HOME[1], -1, HOME_SPEED_US, true);
       startMove(JOINT_3, DIR_HOME[2], -1, HOME_SPEED_US, true);
       break;
-    case SYS_CONVEYOR1_RUN: conv1_run(); cb1_last = HIGH; cb1_fell = false; timer_start = millis(); break;
+    case SYS_CONVEYOR1_RUN: {
+      conv1_run();
+      cb1_last = digitalRead(CAMBIEN1);
+      cb1_fell = (cb1_last == LOW);
+      timer_start = millis();
+      break;
+    }
     case SYS_MOVE_TO_PICK: {
       int32_t a_j2 = (pick_j2 > 0) ? max(0L, pick_j2 - (int32_t)APPROACH_OFFSET) : min(0L, pick_j2 + (int32_t)APPROACH_OFFSET);
       int32_t a_j3 = (pick_j3 > 0) ? max(0L, pick_j3 - (int32_t)APPROACH_OFFSET) : min(0L, pick_j3 + (int32_t)APPROACH_OFFSET);
@@ -654,10 +671,11 @@ void runAutoStateMachine() {
     case SYS_CONVEYOR1_RUN: {
       bool cb1_now = digitalRead(CAMBIEN1);
       if (!cb1_fell) {
-        if (cb1_last == HIGH && cb1_now == LOW) cb1_fell = true;
+        if (cb1_last == HIGH && cb1_now == LOW) { cb1_fell = true; Serial.println("CB1 FELL"); }
       } else {
         if (cb1_last == LOW && cb1_now == HIGH) {
           conv1_stop();
+          Serial.println("CB1 RISE -> PICK");
           enterState(SYS_MOVE_TO_PICK);
         }
       }
@@ -711,8 +729,10 @@ void runAutoStateMachine() {
       break;
     case SYS_CYCLE_DONE:
       if (millis() - timer_start >= timer_duration) {
-        if (place_index == 0) { enterState(SYS_EJECT_PALLET); }
-        else { enterState(SYS_CONVEYOR1_RUN); }
+        Serial.print("CYCLE_DONE pc="); Serial.print(part_count);
+        Serial.print(" pi="); Serial.print(place_index);
+        if (place_index == 0) { Serial.println(" > EJECT"); enterState(SYS_EJECT_PALLET); }
+        else { Serial.println(" > CONVEY1"); enterState(SYS_CONVEYOR1_RUN); }
       }
       break;
     case SYS_EJECT_PALLET:
@@ -1075,13 +1095,6 @@ void processSerialCommand(const String &cmd) {
 }
 
 void reportStatus() {
-  const char* state_names[] = {
-    "IDLE","HOMING","CONV1","PICK",
-    "VAC_ON","LIFT","PLACE",
-    "VAC_OFF","LIFT_PL","CONV2",
-    "H_J1","BO_J1","H_J23","BO_J23",
-    "DONE","EJECT","WAIT_PAL","EMERGENCY","MANUAL"
-  };
   char buf[350];
   snprintf(buf, sizeof(buf),
     "STATE=%s|MODE=%s|RUN=%d|HOME=%d|"
