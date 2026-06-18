@@ -261,6 +261,8 @@ uint32_t part_count = 0;
 
 bool cb1_last = HIGH;
 bool cb1_fell = false;
+bool cb1_detected = false;
+bool cb1_last_global = HIGH;
 bool initial_homing = true; // true = initial homing (→SYS_IDLE), false = cycle return-home (→SYS_CYCLE_DONE)
 bool home_before_place = false; // true = after lift, home to confirm position before moving to place
 int8_t pick_approach_phase = -1; // -1=direct, 0=approach above, 1=descend to pick
@@ -562,7 +564,7 @@ void enterState(SystemState new_state) {
       startMove(JOINT_3, DIR_HOME[2], -1, HOME_SPEED_US, true);
       break;
     case SYS_CONVEYOR1_RUN:
-      conv1_run(); cb1_last = HIGH; cb1_fell = false; timer_start = millis(); break;
+      conv1_run(); cb1_last = HIGH; cb1_fell = false; cb1_detected = false; timer_start = millis(); break;
     case SYS_MOVE_TO_PICK: {
       int32_t a_j2 = (pick_j2 > 0) ? max(0L, pick_j2 - (int32_t)APPROACH_OFFSET) : min(0L, pick_j2 + (int32_t)APPROACH_OFFSET);
       int32_t a_j3 = (pick_j3 > 0) ? max(0L, pick_j3 - (int32_t)APPROACH_OFFSET) : min(0L, pick_j3 + (int32_t)APPROACH_OFFSET);
@@ -659,6 +661,11 @@ void enterState(SystemState new_state) {
 }
 
 void runAutoStateMachine() {
+  // Global CB1 rising edge detection — works in any state
+  { bool cb1_now = db_s1.read();
+    if (cb1_last_global == LOW && cb1_now == HIGH) { cb1_detected = true; Serial.println("CB1_DETECTED"); }
+    cb1_last_global = cb1_now; }
+
   if (emergency) { if (state != SYS_EMERGENCY) enterState(SYS_EMERGENCY); return; }
   if (anyMoverActive()) return;
   // settling delay: wait until all movers are past settle time
@@ -756,13 +763,10 @@ void runAutoStateMachine() {
       }
       break;
     case SYS_WAIT_PALLET:
-      if (db_s2.read() == LOW) {
-        conv2_stop();
-        pallet_cleared = false;
-        enterState(SYS_CONVEYOR1_RUN);
-      } else if (millis() - timer_start >= WAIT_PALLET_TIMEOUT_MS) {
-        pallet_cleared = false;
-        enterState(SYS_CONVEYOR1_RUN);
+      if (db_s2.read() == LOW || millis() - timer_start >= WAIT_PALLET_TIMEOUT_MS) {
+        conv2_stop(); pallet_cleared = false;
+        if (cb1_detected) { conv1_stop(); delay(200); Serial.println("CB1_FLAG -> PICK"); enterState(SYS_MOVE_TO_PICK); }
+        else { enterState(SYS_CONVEYOR1_RUN); }
       }
       break;
     default: break;
